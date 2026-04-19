@@ -44,6 +44,15 @@ ai-pdf-chatbot/
 
 ---
 
+## 🖼️ Screenshots
+
+> Add your screenshots to a `/screenshots` folder in the repo and update paths below.
+<img width="964" height="644" alt="WhatsApp Image 2026-04-20 at 12 37 30 AM" src="https://github.com/user-attachments/assets/8dd71d2a-e389-4f90-b7ba-bd49503587d7" />
+
+
+
+---
+
 ## ⚙️ Installation & Setup
 
 ### 1️⃣ Clone the Repository
