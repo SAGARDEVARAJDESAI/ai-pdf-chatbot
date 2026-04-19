@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AI PDF Chatbot</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+text-align:center;
+margin-top:50px;
+}
+
+.container{
+background:white;
+padding:30px;
+width:600px;
+margin:auto;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input[type=text]{
+width:70%;
+padding:10px;
+font-size:16px;
+}
+
+button{
+padding:10px 15px;
+font-size:16px;
+cursor:pointer;
+background:#007bff;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+#answer{
+margin-top:20px;
+text-align:left;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>AI PDF Chatbot</h2>
+
+<h3>Upload PDF</h3>
+
+<input type="file" id="pdfFile">
+<button onclick="upload()">Upload</button>
+
+<hr>
+
+<h3>Ask Question</h3>
+
+<input id="question" type="text" placeholder="Ask question...">
+<button onclick="ask()">Ask</button>
+
+<p><b>Answer:</b></p>
+<p id="answer"></p>
+
+</div>
+
+<script>
+
+async function upload(){
+
+let file = document.getElementById("pdfFile").files[0];
+
+let formData = new FormData();
+formData.append("file",file);
+
+let response = await fetch("http://127.0.0.1:8000/upload",{
+method:"POST",
+body:formData
+});
+
+let data = await response.json();
+
+alert(data.message);
+
+}
+
+async function ask(){
+
+let q = document.getElementById("question").value;
+
+try{
+
+let response = await fetch("http://127.0.0.1:8000/ask?question="+q,{
+method:"POST"
+});
+
+let data = await response.json();
+
+document.getElementById("answer").innerText = data.answer;
+
+}catch(error){
+
+document.getElementById("answer").innerText="Server Error";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
